@@ -3,6 +3,7 @@ import os
 import sys
 import time
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import urlopen
 
@@ -10,6 +11,10 @@ from urllib.request import urlopen
 PURGE_ORIGIN = "https://purge.jsdelivr.net"
 CDN_ORIGIN = "https://cdn.jsdelivr.net"
 DAT_FILES = ("dat/geoip.dat", "dat/geosite.dat")
+
+
+class PurgeRateLimited(RuntimeError):
+    pass
 
 
 def download(url):
@@ -30,24 +35,42 @@ def purge(path):
     details = result.get("paths", {}).get(path, {})
     providers = details.get("providers", {})
     if details.get("throttled"):
-        raise RuntimeError("jsDelivr rate limit reached")
+        raise PurgeRateLimited("jsDelivr rate limit reached")
     if result.get("status") != "finished" or not providers or any(
         status is not True for status in providers.values()
     ):
         raise RuntimeError(f"jsDelivr did not confirm purge: {result}")
 
 
+def matches_cdn(url, expected):
+    try:
+        return download(url) == expected
+    except HTTPError as error:
+        if error.code != 404:
+            raise
+        return False
+
+
 def refresh(path, expected):
-    purge(path)
-    if download(CDN_ORIGIN + path) == expected:
+    url = CDN_ORIGIN + path
+    if matches_cdn(url, expected):
         return
 
-    # The jsDelivr origin can briefly retain an older revision of a branch.
-    print(f"{path}: CDN still serves an older file, retrying in 90 seconds", flush=True)
-    time.sleep(90)
-    purge(path)
-    if download(CDN_ORIGIN + path) != expected:
-        raise RuntimeError("CDN file still differs from GitHub main after purge")
+    try:
+        purge(path)
+    except (PurgeRateLimited, HTTPError) as error:
+        if isinstance(error, HTTPError) and error.code != 429:
+            raise
+        print(f"::warning::{path}: purge rate limited, verifying CDN contents", flush=True)
+
+    # A previous purge may still be propagating. Retry reads only.
+    for delay in (0, 30, 60, 60):
+        if delay:
+            print(f"{path}: CDN differs, checking again in {delay} seconds", flush=True)
+            time.sleep(delay)
+        if matches_cdn(url, expected):
+            return
+    raise RuntimeError("CDN file still differs from GitHub main")
 
 
 def main():
@@ -62,7 +85,7 @@ def main():
             print(f"{name}: {error}", file=sys.stderr)
             failed = True
         else:
-            print(f"{name}: cache purged, CDN file matches GitHub main")
+            print(f"{name}: CDN file matches GitHub main")
     return int(failed)
 
 

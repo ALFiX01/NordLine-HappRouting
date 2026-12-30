@@ -65,7 +65,7 @@ https://cdn.jsdelivr.net/gh/ALFiX01/NordLine-HappRouting@main/dat/geosite.dat
 
 [Статус сборки](https://github.com/ALFiX01/NordLine-HappRouting/actions) · [Ручной запуск сборки](https://github.com/ALFiX01/NordLine-HappRouting/actions/workflows/build-dat.yml)
 
-После успешной сборки или прямого обновления DAT в `main` GitHub Actions запрашивает сброс кеша jsDelivr и сверяет оба файла с репозиторием. Сброс можно повторить вручную через [Purge jsDelivr](https://github.com/ALFiX01/NordLine-HappRouting/actions/workflows/purge-jsdelivr.yml).
+После успешной сборки или прямого обновления DAT в `main` GitHub Actions сверяет оба файла на jsDelivr с репозиторием. Для каждого несовпавшего файла скрипт один раз запрашивает сброс кеша и повторяет проверку с паузами 30, 60 и 60 секунд. Если jsDelivr ограничил сброс, проверка продолжается. Запуск успешен, только если оба файла совпали с `main`. Проверку можно повторить вручную через [Purge jsDelivr](https://github.com/ALFiX01/NordLine-HappRouting/actions/workflows/purge-jsdelivr.yml).
 
 При ошибке в TXT сборка остановится с указанием строки; существующие DAT не заменяются.
 
