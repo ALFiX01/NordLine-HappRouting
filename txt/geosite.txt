@@ -2971,58 +2971,58 @@ domain:test-ipv6.ams.vr.org
 domain:test-ipv6.cs.umd.edu
 domain:test-ipv6.csclub.uwaterloo.ca
 domain:ipv6.internet.yandex.net
-domain:chaip.me @cn=true
-domain:check-host.cn @cn=true
-domain:cip.cc @cn=true
-domain:cz88.net @cn=true
-domain:geoip.cn @cn=true
-domain:getmyip.top @cn=true
-domain:haoip.cn @cn=true
-domain:ifcfg.cn @cn=true
-domain:ifconfig.cc @cn=true
-domain:ip-api.cn @cn=true
-domain:ip-api.com.cn @cn=true
-domain:ip-check.cn @cn=true
-domain:ip.cn @cn=true
-domain:ip.com.cn @cn=true
-domain:ip.plus @cn=true
-domain:ip00.cn @cn=true
-domain:ip111.cn @cn=true
-domain:ip111.com @cn=true
-domain:ip120.cn @cn=true
-domain:ip123.top @cn=true
-domain:ip138.com @cn=true
-domain:ip77.net @cn=true
-domain:ip9.com.cn @cn=true
-domain:ip99.com @cn=true
-domain:ipaddress.com.cn @cn=true
-domain:ipchacha.cn @cn=true
-domain:ipchaxun.com.cn @cn=true
-domain:ipchaxun.net @cn=true
-domain:ipchk.cn @cn=true
-domain:ipify.cn @cn=true
-domain:ipip.top @cn=true
-domain:ipjiance.com @cn=true
-domain:iplark.com @cn=true
-domain:ipsearch.com.cn @cn=true
-domain:ipsee.cn @cn=true
-domain:iptest.cn @cn=true
-domain:ipw.cn @cn=true
-domain:myipinfo.cn @cn=true
-domain:pingip.cn @cn=true
-domain:seeip.cn @cn=true
-domain:todetect.cn @cn=true
-domain:whatip.cn @cn=true
-domain:whatismyip.com.cn @cn=true
-full:ip.3322.net @cn=true
-full:ip.gymcalc.cn @cn=true
-full:ip.kutool.com @cn=true
-full:ip.plyz.net @cn=true
-full:ip.taobao.com @cn=true
-full:ip.webmasterhome.cn @cn=true
-full:ipv6test.wcode.net @cn=true
-full:mip.chinaz.com @cn=true
-full:v6test.ipgg.cn @cn=true
-domain:whois.pconline.com.cn @cn=true
-domain:testipv6.cn @cn=true
-domain:myip.la @!cn=true
+domain:chaip.me
+domain:check-host.cn
+domain:cip.cc
+domain:cz88.net
+domain:geoip.cn
+domain:getmyip.top
+domain:haoip.cn
+domain:ifcfg.cn
+domain:ifconfig.cc
+domain:ip-api.cn
+domain:ip-api.com.cn
+domain:ip-check.cn
+domain:ip.cn
+domain:ip.com.cn
+domain:ip.plus
+domain:ip00.cn
+domain:ip111.cn
+domain:ip111.com
+domain:ip120.cn
+domain:ip123.top
+domain:ip138.com
+domain:ip77.net
+domain:ip9.com.cn
+domain:ip99.com
+domain:ipaddress.com.cn
+domain:ipchacha.cn
+domain:ipchaxun.com.cn
+domain:ipchaxun.net
+domain:ipchk.cn
+domain:ipify.cn
+domain:ipip.top
+domain:ipjiance.com
+domain:iplark.com
+domain:ipsearch.com.cn
+domain:ipsee.cn
+domain:iptest.cn
+domain:ipw.cn
+domain:myipinfo.cn
+domain:pingip.cn
+domain:seeip.cn
+domain:todetect.cn
+domain:whatip.cn
+domain:whatismyip.com.cn
+full:ip.3322.net
+full:ip.gymcalc.cn
+full:ip.kutool.com
+full:ip.plyz.net
+full:ip.taobao.com
+full:ip.webmasterhome.cn
+full:ipv6test.wcode.net
+full:mip.chinaz.com
+full:v6test.ipgg.cn
+domain:whois.pconline.com.cn
+domain:testipv6.cn
+domain:myip.la
