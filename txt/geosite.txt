@@ -99,13 +99,6 @@ domain:static.cloudflareinsights.com
 domain:mc.yandex.ru
 domain:www.google-analytics.com
 domain:alt-ad.mail.ru
-domain:admob.com
-domain:adservice.google.com
-domain:doubleclick.com
-domain:googleads.com
-domain:googlesyndication.com
-domain:yandex-metrica.ru
-full:report.ap.yandex-net.ru
 
 [CATEGORY-RU]
 domain:2ip.ru
