@@ -1311,6 +1311,7 @@ domain:yads.tech
 domain:yakutia.ru
 domain:yamal.ru
 domain:yandex
+domain:music.yandex
 domain:yandex-bank.net
 domain:yandex-team.ru
 domain:yandex.aero
