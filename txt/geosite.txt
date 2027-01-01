@@ -1074,6 +1074,7 @@ domain:kursk.ru
 domain:le.tbank.ru
 domain:lead-pro2023.online
 domain:lemanapro.ru
+domain:aclpro.ru
 domain:lenta.com
 domain:lenta.ru
 domain:lipetsk.ru
